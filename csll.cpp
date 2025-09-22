@@ -1,0 +1,127 @@
+#include <iostream>
+using namespace std;
+
+struct Node {
+    int data;
+    Node *next;
+
+    Node(int item) {
+        data = item;
+        next = NULL;
+    }
+};
+
+struct CSLL {
+    Node *head = NULL;
+
+    void insertAtHead(int item);
+    void insertAtEnd(int item);
+    void insertAtAnyPosition(int item, int pos);
+    void deleteHead();
+    void deleteAnyPosition(int pos);
+    void _search(int item);
+    void print();
+    int getLength();
+};
+
+void CSLL::insertAtHead(int item) {
+    Node *n = new Node(item);
+
+    if(head == NULL) {
+        head = n;
+        n->next = head;
+    } else {
+        Node *temp = head;
+        while(temp->next != head) {
+            temp = temp->next;
+        }
+        n->next = head;
+        temp->next = n;
+        head = n;
+    }
+}
+
+void CSLL::insertAtEnd(int item) {
+    Node *n = new Node(item);
+
+    if(head == NULL) {
+        head = n;
+        n->next = head;
+    } else {
+        Node *temp = head;
+        while(temp->next != head) {
+            temp = temp->next;
+        }
+        temp->next = n;
+        n->next = head;
+    }
+}
+void CSLL::deleteHead() {
+    if(head == NULL) {
+        cout << "List is empty.\n";
+        return;
+    }
+
+    if(head->next == head) {
+        delete head;// need to modify
+        head = NULL;
+    } else {
+        Node *h = head;
+        while(h->next != head) {
+            h = h->next;
+        }
+
+        Node *delNode = head;
+        head = head->next;
+        h->next = head;
+        delete delNode;
+    }
+}
+
+
+void CSLL::_search(int item) {
+    if(head == NULL) {
+        cout << "List is empty.\n";
+        return;
+    }
+
+    Node *temp = head;
+    do {
+        if(temp->data == item) {
+            cout << "Found\n";
+            return;
+        }
+        temp = temp->next;
+    } while(temp != head);
+
+    cout << "Not Found\n";
+}
+
+void CSLL::print() {
+    if(head == NULL) {
+        cout << "List is empty.\n";
+        return;
+    }
+
+    Node *temp = head;
+    do {
+        cout << temp->data << " ";
+        temp = temp->next;
+    } while(temp != head);
+
+    cout << endl;
+}
+
+int main() {
+    CSLL li;
+
+    li.insertAtHead(10);
+    li.insertAtHead(20);
+    li.insertAtEnd(30);
+    li.insertAtAnyPosition(25, 2);
+    li.insertAtAnyPosition(5, 1); 
+
+    li.print();
+
+    return 0;
+}
